@@ -249,9 +249,9 @@ The DHO circuit plus an **extra input resistor $R_f$** on integrator 1 that brin
   <table>
   <tr>
     <td width="50%">
-     <img width="60%" height="50%" src="https://raw.githubusercontent.com/Chaks1603/Harmonic-Oscillator-in-Analog-Circuit-readme.md/refs/heads/main/Circuits/forced_oscillator_analog_computer.png">width="100%"></td>
+     <img width="90%" height="70%" src="https://raw.githubusercontent.com/Chaks1603/Harmonic-Oscillator-in-Analog-Circuit-readme.md/refs/heads/main/Circuits/forced_oscillator_analog_computer.png" width="100%"></td>
     <td width="50%">
-     <img width="60%" height="50%" src="https://raw.githubusercontent.com/Chaks1603/Harmonic-Oscillator-in-Analog-Circuit-readme.md/refs/heads/main/Circuits/complete_forced_damped_oscillator_schematic.png">width="100%"></td>
+     <img width="80%" height="50%" src="https://raw.githubusercontent.com/Chaks1603/Harmonic-Oscillator-in-Analog-Circuit-readme.md/refs/heads/main/Circuits/complete_forced_damped_oscillator_schematic.png" width="100%"></td>
   </tr>
 </table>
 
