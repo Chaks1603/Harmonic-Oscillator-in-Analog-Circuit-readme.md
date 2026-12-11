@@ -119,8 +119,8 @@ A loop of three op-amp stages:
 3. **Unity inverter:** produces $-x$ and feeds it back to integrator 1
  
 ```
-   ┌───────────────────────────────────────────────┐
-   │                                               │
+   ┌───────────────────────────────────────────────────────────┐
+   │                                                           │
    └─► [Integrator 1] ──► [Integrator 2] ──► x ──► [Inverter] ─┘
           (velocity)         (position)             (−x)
 ```
