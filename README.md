@@ -217,16 +217,28 @@ Waveform screenshots: `images/dho_underdamped.png`, `images/dho_critical.png`, `
  
 ## 6. FHO: Forced Harmonic Oscillator
  
-### 6.1 Equation
+### 6.1 Equations
+Two kinds of external force are studied:
+ 
+**(a) Sinusoidal force**
  
 $$
 \ddot{x} + 2\zeta\omega_0 \dot{x} + \omega_0^2 x = F_0\cos(\omega t)
 $$
  
-### 6.2 Circuit implemented
-The DHO circuit plus an **extra input resistor $R_f$** on integrator 1 that brings in the function-generator signal. The drive acts as the external force, and its amplitude is scaled by $R_f$.
+**(b) Constant force (step input)**
  
-### 6.3 Theory
+$$
+\ddot{x} + 2\zeta\omega_0 \dot{x} + \omega_0^2 x = F_0
+$$
+ 
+### 6.2 Circuit implemented
+The DHO circuit plus an **extra input resistor $R_f$** on integrator 1 that brings in the external force. The force amplitude is scaled by $R_f$.
+ 
+- **Case (a):** connect the function generator (sine wave) to $R_f$.
+- **Case (b):** apply a DC level to $R_f$, or use a low-frequency square wave (well below $f_0$) so the scope shows repeated step responses.
+ 
+### 6.3 Theory: sinusoidal force
 Steady-state amplitude:
  
 $$
@@ -243,14 +255,46 @@ $$
 - At $\omega = \omega_0$, the phase lag is $90^\circ$ and $A = \dfrac{F_0 Q}{\omega_0^2}$
 - Higher $Q$ gives a taller, narrower peak, with bandwidth $\Delta f \approx \dfrac{f_0}{Q}$
  
-### 6.4 Experiment procedure
+### 6.4 Theory: constant force (step response)
+The equilibrium shifts from $x = 0$ to
+ 
+$$
+x_\text{eq} = \frac{F_0}{\omega_0^2}
+$$
+ 
+For $\zeta < 1$ with $x(0) = \dot{x}(0) = 0$:
+ 
+$$
+x(t) = \frac{F_0}{\omega_0^2}\left[1 - e^{-\zeta\omega_0 t}\left(\cos\omega_d t + \frac{\zeta}{\sqrt{1-\zeta^2}}\sin\omega_d t\right)\right], \qquad \omega_d = \omega_0\sqrt{1-\zeta^2}
+$$
+ 
+| Quantity | Formula |
+|----------|---------|
+| Final value | $F_0/\omega_0^2$ |
+| Overshoot | $M_p = e^{-\pi\zeta/\sqrt{1-\zeta^2}}$ |
+| Peak time | $t_p = \pi/\omega_d$ |
+| Settling time (2%) | $t_s \approx 4/(\zeta\omega_0)$ |
+ 
+Without damping ($\zeta = 0$) this becomes $x(t) = \dfrac{F_0}{\omega_0^2}\,(1 - \cos\omega_0 t)$, an oscillation around the shifted equilibrium.
+ 
+### 6.5 Experiment procedure
+ 
+**Sinusoidal force**
 1. Set a fixed damping (for example $\zeta = 0.1$).
 2. Apply a sinusoidal drive and sweep frequency from about $0.2f_0$ to $2f_0$.
 3. At each frequency, record the output amplitude and the phase difference between the drive and $x$.
 4. Plot amplitude vs. frequency (resonance curve) and phase vs. frequency.
 5. Repeat for several damping values to compare peak heights and widths.
  
-### 6.5 Results
+**Constant force**
+1. Apply a DC step (or a low-frequency square wave) through $R_f$.
+2. Record the output on the scope and measure the final value, overshoot, peak time and settling time.
+3. Repeat for several damping values ($\zeta = 0.1,\ 0.5,\ 1,\ 2$) and compare with theory.
+ 
+### 6.6 Results
+ 
+**(a) Sinusoidal force: resonance**
+ 
 | $f / f_0$ | Amplitude (V) | Phase (°) |
 |--------|---------------|-----------|
 | 0.25 | _fill in_ | _fill in_ |
@@ -263,9 +307,24 @@ $$
  
 Plots: `images/fho_resonance_curve.png`, `images/fho_phase_curve.png`
  
-### 6.6 Observations
-- Response peaks at resonance, and the phase swings from $0^\circ$ (far below $f_0$) through $90^\circ$ (at $f_0$) toward $180^\circ$ (far above $f_0$).
-- Also look at the **transient** just after switching on the drive: it is a beat between the natural and driven frequencies that dies out at the damping rate, leaving the steady state.
+**(b) Constant force: step response**
+ 
+| $\zeta$ | $M_p$ (theory) | $M_p$ (measured) | $t_p$ (theory) | $t_p$ (measured) | $t_s$ (theory) | $t_s$ (measured) | Final value (measured) |
+|---------|-----------|-----------|-----------|-----------|-----------|-----------|-----------|
+| 0.1 | 72.9% | _fill in_ | 0.316 ms | _fill in_ | 4.0 ms | _fill in_ | _fill in_ |
+| 0.5 | 16.3% | _fill in_ | 0.363 ms | _fill in_ | 0.8 ms | _fill in_ | _fill in_ |
+| 1.0 | 0% | _fill in_ | n/a | _fill in_ | _calc_ | _fill in_ | _fill in_ |
+| 2.0 | 0% | _fill in_ | n/a | _fill in_ | _calc_ | _fill in_ | _fill in_ |
+ 
+Theory values use $\omega_0 = 10^4\ \text{rad/s}$ (example values $R = 10\ \text{k}\Omega$, $C = 10\ \text{nF}$).
+ 
+Plots: `images/fho_step_response.png`
+ 
+### 6.7 Observations
+- **Sinusoidal force:** response peaks at resonance, and the phase swings from $0^\circ$ (far below $f_0$) through $90^\circ$ (at $f_0$) toward $180^\circ$ (far above $f_0$).
+- Just after switching on a sinusoidal drive there is a **transient**, a beat between the natural and driven frequencies, that dies out at the damping rate and leaves the steady state.
+- **Constant force:** the output settles at $F_0/\omega_0^2$, overshooting and ringing when $\zeta < 1$. Less damping gives more overshoot and a longer settling time.
+- With $\zeta \ge 1$ there is no overshoot, and the response creeps up to the final value.
  
 ---
  
@@ -417,5 +476,4 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 ## 16. Author
 **Souvik Chakraborty**
 Solo project: design, simulation, build, measurement and documentation.
-Contact: chaks1603@gmail.com | GitHub: @Chaks1603
  
