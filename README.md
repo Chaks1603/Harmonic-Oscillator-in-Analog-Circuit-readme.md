@@ -124,7 +124,9 @@ A loop of three op-amp stages:
    └─► [Integrator 1] ──► [Integrator 2] ──► x ──► [Inverter] ─┘
           (velocity)         (position)             (−x)
 ```
- 
+
+ <img width="50000" src="https://raw.githubusercontent.com/Chaks1603/Harmonic-Oscillator-in-Analog-Circuit-readme.md/refs/heads/main/Circuits/simple_harmonic_oscillator_analog_circuit.png">
+
 Both integrators use the same $R$ and $C$, so $\omega_0 = 1/(RC)$. The initial condition (starting amplitude) is set by pre-charging $C_2$ through a switch, as on a classic analog computer, or by a short pulse into the loop.
  
 ### 4.3 Expected behavior
@@ -167,6 +169,10 @@ The SHO loop with one change: a **resistor $R_q$ is placed in parallel with the 
 $$
 \zeta = \frac{R}{2R_q}, \qquad Q = \frac{1}{2\zeta} = \frac{R_q}{R}
 $$
+
+<img width="50000" src="https://raw.githubusercontent.com/Chaks1603/Harmonic-Oscillator-in-Analog-Circuit-readme.md/refs/heads/main/Circuits/dho.png">
+<img width="50000" src="https://raw.githubusercontent.com/Chaks1603/Harmonic-Oscillator-in-Analog-Circuit-readme.md/refs/heads/main/Circuits/x0_trim_pot_connection_to_supply.png">
+
  
 **Example settings ($R = 10\ \text{k}\Omega$)**
  
@@ -236,7 +242,13 @@ $$
 The DHO circuit plus an **extra input resistor $R_f$** on integrator 1 that brings in the external force. The force amplitude is scaled by $R_f$.
  
 - **Case (a):** connect the function generator (sine wave) to $R_f$.
+
+  <img width="50000" src="https://raw.githubusercontent.com/Chaks1603/Harmonic-Oscillator-in-Analog-Circuit-readme.md/refs/heads/main/Circuits/forced_oscillator_analog_computer.png">
+
 - **Case (b):** apply a DC level to $R_f$, or use a low-frequency square wave (well below $f_0$) so the scope shows repeated step responses.
+
+  <img width="50000" src="https://raw.githubusercontent.com/Chaks1603/Harmonic-Oscillator-in-Analog-Circuit-readme.md/refs/heads/main/Circuits/forced_oscillator_constant_force_A_schematic.png">
+
  
 ### 6.3 Theory: sinusoidal force
 Steady-state amplitude:
@@ -325,7 +337,11 @@ Plots: `images/fho_step_response.png`
 - Just after switching on a sinusoidal drive there is a **transient**, a beat between the natural and driven frequencies, that dies out at the damping rate and leaves the steady state.
 - **Constant force:** the output settles at $F_0/\omega_0^2$, overshooting and ringing when $\zeta < 1$. Less damping gives more overshoot and a longer settling time.
 - With $\zeta \ge 1$ there is no overshoot, and the response creeps up to the final value.
- 
+
+#### Combined Circuit Implementation :
+
+   <img width="50000" src="https://raw.githubusercontent.com/Chaks1603/Harmonic-Oscillator-in-Analog-Circuit-readme.md/refs/heads/main/Circuits/forced%20oscillator%20schematic.png">
+
 ---
  
 ## 7. CHO: Coupled Harmonic Oscillators
