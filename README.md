@@ -259,12 +259,12 @@ The DHO circuit plus an **extra input resistor $R_f$** on integrator 1 that brin
 
 <img width="80% height=60%" src="https://raw.githubusercontent.com/Chaks1603/Harmonic-Oscillator-in-Analog-Circuit-readme.md/refs/heads/main/Circuits/forced_oscillator_constant_force_A_schematic.png"> 
 
- 
 ### 6.3 Theory: sinusoidal force
-Steady-state amplitude:
+
+**Steady-state amplitude:**
  
-$$
-A(\omega) = \frac{F_0}{\sqrt{(\omega_0^2-\omega^2)^2 + (2\zeta\omega_0\omega)^2}}
+$$ 
+A(\omega) = \frac{F_0}{\sqrt{(\omega_0^2-\omega^2)^2 + (2\zeta\omega_0\omega)^2}} 
 $$
  
 Phase lag of the response behind the drive:
