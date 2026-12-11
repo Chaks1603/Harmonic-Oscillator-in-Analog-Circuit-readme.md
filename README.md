@@ -246,7 +246,14 @@ The DHO circuit plus an **extra input resistor $R_f$** on integrator 1 that brin
  
 - **Case (a):** connect the function generator (sine wave) to $R_f$.
 
-  <img width="60%" height="50%" src="https://raw.githubusercontent.com/Chaks1603/Harmonic-Oscillator-in-Analog-Circuit-readme.md/refs/heads/main/Circuits/forced_oscillator_analog_computer.png">
+  <table>
+  <tr>
+    <td width="50%">
+     <img width="60%" height="50%" src="https://raw.githubusercontent.com/Chaks1603/Harmonic-Oscillator-in-Analog-Circuit-readme.md/refs/heads/main/Circuits/forced_oscillator_analog_computer.png">width="100%"></td>
+    <td width="50%">
+     <img width="60%" height="50%" src="https://raw.githubusercontent.com/Chaks1603/Harmonic-Oscillator-in-Analog-Circuit-readme.md/refs/heads/main/Circuits/complete_forced_damped_oscillator_schematic.png">width="100%"></td>
+  </tr>
+</table>
 
 - **Case (b):** apply a DC level to $R_f$, or use a low-frequency square wave (well below $f_0$) so the scope shows repeated step responses.
 
