@@ -257,23 +257,23 @@ The DHO circuit plus an **extra input resistor $R_f$** on integrator 1 that brin
 
 - **Case (b):** apply a DC level to $R_f$, or use a low-frequency square wave (well below $f_0$) so the scope shows repeated step responses.
 
-  <img width="60%" height="50%" src="https://raw.githubusercontent.com/Chaks1603/Harmonic-Oscillator-in-Analog-Circuit-readme.md/refs/heads/main/Circuits/forced_oscillator_constant_force_A_schematic.png">
+<img width="80% height=60%" src="https://raw.githubusercontent.com/Chaks1603/Harmonic-Oscillator-in-Analog-Circuit-readme.md/refs/heads/main/Circuits/forced_oscillator_constant_force_A_schematic.png"> 
 
  
 ### 6.3 Theory: sinusoidal force
 Steady-state amplitude:
  
 $$
-A(\omega) = \frac{F_0}{\sqrt{(\omega_0^2 - \omega^2)^2 + (2\zeta\omega_0\omega)^2}}
+A(\omega) = \frac{F_0}{\sqrt{(\omega_0^2-\omega^2)^2 + (2\zeta\omega_0\omega)^2}}
 $$
  
 Phase lag of the response behind the drive:
  
 $$
-\varphi(\omega) = \arctan\!\left(\frac{2\zeta\omega_0\omega}{\omega_0^2 - \omega^2}\right)
+\varphi(\omega) = \arctan\!\left(\frac{2\zeta\omega_0\omega}{\omega_0^2-\omega^2}\right)
 $$
  
-- Peak amplitude occurs near $\omega_r = \omega_0\sqrt{1 - 2\zeta^2}$
+- Peak amplitude occurs near $\omega_r = \omega_0\sqrt{1-2\zeta^2}$
 - At $\omega = \omega_0$, the phase lag is $90^\circ$ and $A = \dfrac{F_0 Q}{\omega_0^2}$
 - Higher $Q$ gives a taller, narrower peak, with bandwidth $\Delta f \approx \dfrac{f_0}{Q}$
  
@@ -359,11 +359,11 @@ Plots: `images/fho_step_response.png`
 ### 7.1 Equations
  
 $$
-\ddot{x}_1 + \omega_0^2 x_1 + \kappa(x_1 - x_2) = 0
+\ddot{x}_1 + \omega_0^2 x_1 + \kappa(x_1-x_2) = 0
 $$
  
 $$
-\ddot{x}_2 + \omega_0^2 x_2 + \kappa(x_2 - x_1) = 0
+\ddot{x}_2 + \omega_0^2 x_2 + \kappa(x_2-x_1) = 0
 $$
  
 ### 7.2 Circuit implemented
@@ -387,7 +387,7 @@ For the example values: $f_1 = 1.59\ \text{kHz}$ and $f_2 = f_0\sqrt{1.2} \appro
 Excite only oscillator 1. Energy then transfers back and forth between the loops at the beat frequency:
  
 $$
-f_\text{beat} = f_2 - f_1 \approx 152\ \text{Hz} \qquad \text{(example values)}
+f_\text{beat} = f_2-f_1 \approx 152\ \text{Hz} \qquad \text{(example values)}
 $$
  
 so the energy completely hands over roughly every $\dfrac{1}{2 f_\text{beat}} \approx 3.3\ \text{ms}$.
