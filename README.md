@@ -261,34 +261,29 @@ The DHO circuit plus an **extra input resistor $R_f$** on integrator 1 that brin
 
 ### 6.3 Theory: sinusoidal force
 
-**Steady-state amplitude:**
- 
-$$ 
-A(\omega) = \frac{F_0}{\sqrt{(\omega_0^2-\omega^2)^2 + (2\zeta\omega_0\omega)^2}} 
-$$
- 
+Steady-state amplitude:
+
+$A(\omega) = \frac{F_0}{\sqrt{(\omega_0^2-\omega^2)^2 + (2\zeta\omega_0\omega)^2}}$
+
 Phase lag of the response behind the drive:
- 
-$$
-\varphi(\omega) = \arctan\!\left(\frac{2\zeta\omega_0\omega}{\omega_0^2-\omega^2}\right)
-$$
- 
-- Peak amplitude occurs near $\omega_r = \omega_0\sqrt{1-2\zeta^2}$
-- At $\omega = \omega_0$, the phase lag is $90^\circ$ and $A = \dfrac{F_0 Q}{\omega_0^2}$
-- Higher $Q$ gives a taller, narrower peak, with bandwidth $\Delta f \approx \dfrac{f_0}{Q}$
- 
+
+$\varphi(\omega) = \arctan\!\left(\frac{2\zeta\omega_0\omega}{\omega_0^2-\omega^2}\right)$
+
+* Peak amplitude occurs near $\omega_r = \omega_0\sqrt{1 - 2\zeta^2}$
+* At $\omega = \omega_0$, the phase lag is $90^\circ$ and $A = \frac{F_0 Q}{\omega_0^2}$
+* Higher $Q$ gives a taller, narrower peak, with bandwidth $\Delta f \approx \frac{f_0}{Q}$
+
 ### 6.4 Theory: constant force (step response)
+
 The equilibrium shifts from $x = 0$ to
- 
-$$
-x_\text{eq} = \frac{F_0}{\omega_0^2}
-$$
- 
+
+$x_{\text{eq}} = \frac{F_0}{\omega_0^2}$
+
 For $\zeta < 1$ with $x(0) = \dot{x}(0) = 0$:
- 
-$$
-x(t) = \frac{F_0}{\omega_0^2}\left[1 - e^{-\zeta\omega_0 t}\left(\cos\omega_d t + \frac{\zeta}{\sqrt{1-\zeta^2}}\sin\omega_d t\right)\right], \qquad \omega_d = \omega_0\sqrt{1-\zeta^2}
-$$
+
+$x(t) = \frac{F_0}{\omega_0^2}\left[1 - e^{-\zeta\omega_0 t} \left(\cos\omega_d t + \frac{\zeta}{\sqrt{1-\zeta^2}}\sin\omega_d t\right)\right], \qquad \omega_d = \omega_0\sqrt{1-\zeta^2}$
+
+
  
 | Quantity | Formula |
 |----------|---------|
@@ -358,20 +353,14 @@ Plots: `images/fho_step_response.png`
  
 ### 7.1 Equations
  
-$$
-\ddot{x}_1 + \omega_0^2 x_1 + \kappa(x_1-x_2) = 0
-$$
+$\ddot{x}_1 + \omega_0^2 x_1 + \kappa(x_1-x_2) = 0$
  
-$$
-\ddot{x}_2 + \omega_0^2 x_2 + \kappa(x_2-x_1) = 0
-$$
+$\ddot{x}_2 + \omega_0^2 x_2 + \kappa(x_2-x_1) = 0$
  
 ### 7.2 Circuit implemented
 Two identical oscillator loops, each built as in the SHO (optionally with light damping). A **coupling resistor $R_c$** connects the two loops so that each loop receives a signal proportional to $(x_1 - x_2)$ at its integrator-1 summing node.
  
-$$
-\kappa = \omega_0^2\,\frac{R}{R_c}, \qquad \frac{\kappa}{\omega_0^2} = \frac{R}{R_c}
-$$
+$\kappa = \omega_0^2\,\frac{R}{R_c}, \qquad \frac{\kappa}{\omega_0^2} = \frac{R}{R_c}$
  
 **Example ($R = 10\ \text{k}\Omega$, $R_c = 100\ \text{k}\Omega$):** $\kappa/\omega_0^2 = 0.1$
  
@@ -386,9 +375,7 @@ For the example values: $f_1 = 1.59\ \text{kHz}$ and $f_2 = f_0\sqrt{1.2} \appro
 ### 7.4 Beats
 Excite only oscillator 1. Energy then transfers back and forth between the loops at the beat frequency:
  
-$$
-f_\text{beat} = f_2-f_1 \approx 152\ \text{Hz} \qquad \text{(example values)}
-$$
+$f_\text{beat} = f_2-f_1 \approx 152 \text{Hz} \qquad \text{(example values)}$
  
 so the energy completely hands over roughly every $\dfrac{1}{2 f_\text{beat}} \approx 3.3\ \text{ms}$.
  
