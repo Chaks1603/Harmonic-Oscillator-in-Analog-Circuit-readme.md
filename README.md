@@ -125,7 +125,7 @@ A loop of three op-amp stages:
           (velocity)         (position)             (−x)
 ```
 
- <img width="50000" src="https://raw.githubusercontent.com/Chaks1603/Harmonic-Oscillator-in-Analog-Circuit-readme.md/refs/heads/main/Circuits/simple_harmonic_oscillator_analog_circuit.png">
+ <img width="80% height=60%" src="https://raw.githubusercontent.com/Chaks1603/Harmonic-Oscillator-in-Analog-Circuit-readme.md/refs/heads/main/Circuits/simple_harmonic_oscillator_analog_circuit.png">
 
 Both integrators use the same $R$ and $C$, so $\omega_0 = 1/(RC)$. The initial condition (starting amplitude) is set by pre-charging $C_2$ through a switch, as on a classic analog computer, or by a short pulse into the loop.
  
@@ -170,9 +170,12 @@ $$
 \zeta = \frac{R}{2R_q}, \qquad Q = \frac{1}{2\zeta} = \frac{R_q}{R}
 $$
 
-<img width="50000" src="https://raw.githubusercontent.com/Chaks1603/Harmonic-Oscillator-in-Analog-Circuit-readme.md/refs/heads/main/Circuits/dho.png">
-<img width="50000" src="https://raw.githubusercontent.com/Chaks1603/Harmonic-Oscillator-in-Analog-Circuit-readme.md/refs/heads/main/Circuits/x0_trim_pot_connection_to_supply.png">
-
+<table>
+  <tr>
+    <td width="50%"><img src="https://raw.githubusercontent.com/Chaks1603/Harmonic-Oscillator-in-Analog-Circuit-readme.md/refs/heads/main/Circuits/dho.png" width="100%"></td>
+    <td width="50%"><img src="https://raw.githubusercontent.com/Chaks1603/Harmonic-Oscillator-in-Analog-Circuit-readme.md/refs/heads/main/Circuits/x0_trim_pot_connection_to_supply.png" width="100%"></td>
+  </tr>
+</table>
  
 **Example settings ($R = 10\ \text{k}\Omega$)**
  
@@ -243,11 +246,11 @@ The DHO circuit plus an **extra input resistor $R_f$** on integrator 1 that brin
  
 - **Case (a):** connect the function generator (sine wave) to $R_f$.
 
-  <img width="50000" src="https://raw.githubusercontent.com/Chaks1603/Harmonic-Oscillator-in-Analog-Circuit-readme.md/refs/heads/main/Circuits/forced_oscillator_analog_computer.png">
+  <img width="60%" height="50%" src="https://raw.githubusercontent.com/Chaks1603/Harmonic-Oscillator-in-Analog-Circuit-readme.md/refs/heads/main/Circuits/forced_oscillator_analog_computer.png">
 
 - **Case (b):** apply a DC level to $R_f$, or use a low-frequency square wave (well below $f_0$) so the scope shows repeated step responses.
 
-  <img width="50000" src="https://raw.githubusercontent.com/Chaks1603/Harmonic-Oscillator-in-Analog-Circuit-readme.md/refs/heads/main/Circuits/forced_oscillator_constant_force_A_schematic.png">
+  <img width="60%" height="50%" src="https://raw.githubusercontent.com/Chaks1603/Harmonic-Oscillator-in-Analog-Circuit-readme.md/refs/heads/main/Circuits/forced_oscillator_constant_force_A_schematic.png">
 
  
 ### 6.3 Theory: sinusoidal force
